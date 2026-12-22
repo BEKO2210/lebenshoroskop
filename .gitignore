@@ -1,0 +1,5 @@
+.venv/
+npm/
+ephe/
+__pycache__/
+*.png

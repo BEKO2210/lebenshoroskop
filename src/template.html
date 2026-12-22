@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f3a45">
+<title>{{NAME}}, dein Himmel</title>
+<meta name="description" content="Ein Lebenshoroskop.">
+<link rel="icon" href="mond.webp">
+<link rel="preload" href="fonts/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sprung" href="#kurz">Zum Horoskop</a>
+<header class="held">
+<div class="titel">
+<h1>{{NAME}}</h1>
+<p>Geboren bei Halbmond.<br>Vierzig bei Vollmond.</p>
+</div>
+<canvas id="mond" width="640" height="640" role="img" aria-label="Der Mond an deinem Geburtstag"></canvas>
+<div class="regler">
+<label for="jahr-regler">Der Mond an jedem deiner Geburtstage</label>
+<input type="range" id="jahr-regler" min="0" max="40" value="40">
+<output id="mond-text" for="jahr-regler">24. Dezember 2026, 40 Jahre: Vollmond</output>
+</div>
+</header>
+<div class="blatt">
+<nav aria-label="Kapitel"><details id="kapitel"><summary>Kapitel</summary><ol>{{NAV}}</ol></details></nav>
+<main>
+{{INHALT}}
+</main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
