@@ -1,0 +1,112 @@
+@font-face{font-family:Grenze;src:url(fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+:root{--tanne:#0f3a45;--tanne2:#1b5360;--frost:#e3edee;--schnee:#f5f9f9;--mond:#f4ebcf;--beere:#a32a49;--kerze:#e2a93f;--text:#14323a;--leise:#47666e;--linie:#b9cdd0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--frost);color:var(--text);font:400 1.125rem/1.68 Literata,Georgia,serif;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-family:Grenze,Literata,serif;font-weight:500;line-height:1}
+h2{font-size:clamp(2.5rem,1.7rem + 3.4vw,4rem);margin-bottom:1.5rem;text-wrap:balance}
+h3{font-size:1.35rem;line-height:1.3;font-weight:650;margin:2.5rem 0 .5rem}
+h4{font-size:1.05rem;line-height:1.4;font-weight:650;margin:1.25rem 0 .35rem}
+main p+p{margin-top:1em}
+a{color:var(--beere);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--kerze);outline-offset:3px;border-radius:3px}
+.sprung{position:absolute;left:-99rem}.sprung:focus{left:1rem;top:1rem;z-index:9;background:var(--schnee);padding:.6rem 1rem}
+.sym{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.2em}
+
+.held{background:var(--tanne);color:var(--mond);min-height:100svh;display:grid;grid-template:"titel mond" 1fr "regler mond" auto/minmax(0,1fr) minmax(0,1.15fr);column-gap:3rem;padding:clamp(1.5rem,5vw,5rem);overflow:hidden}
+.titel{grid-area:titel;align-self:center}
+h1{font-size:clamp(5.5rem,14.5vw,13.5rem);font-weight:400;line-height:.8;margin-left:-.03em;position:relative;z-index:1}
+.titel p{font-size:clamp(1.35rem,2vw,1.9rem);line-height:1.4;margin-top:2.2rem}
+#mond{grid-area:mond;align-self:center;justify-self:center;width:min(100%,82svh);height:auto;aspect-ratio:1}
+.regler{grid-area:regler;max-width:30rem}
+.regler label,.regler output{display:block}.regler output{font-weight:600;min-height:3.4em}
+input[type=range]{width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#7fa3aa}
+input[type=range]::-moz-range-track{height:3px;background:#7fa3aa}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12.5px;border-radius:50%;background:var(--mond);border:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--mond);border:0}
+
+.blatt{max-width:78rem;margin:auto;padding:0 clamp(1.25rem,4vw,3rem)}
+main{max-width:46rem;min-width:0}
+section{padding:clamp(4rem,9vw,7rem) 0 0}
+.lead{font-size:1.32rem;line-height:1.55}
+nav{position:sticky;top:0;z-index:5;background:var(--frost);margin:0 calc(-1*clamp(1.25rem,4vw,3rem));padding:0 clamp(1.25rem,4vw,3rem);border-bottom:1px solid var(--linie)}
+nav summary{padding:.7rem 0;min-height:48px;font-weight:600;cursor:pointer}
+nav ol{list-style:none;padding-bottom:1rem;max-height:70svh;overflow:auto}
+nav a{display:block;padding:.6rem 0;color:var(--text);text-decoration:none;line-height:1.35}
+nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--beere);font-weight:650}
+.plain{list-style:none}.plain li{padding:.6rem 0;border-top:1px solid var(--linie)}
+
+.karte{margin-top:2rem}
+.rad svg{display:block;width:100%;height:auto}
+.rad .pl{cursor:pointer}.rad .pl:focus{outline:none}
+.rad .pl circle{fill:var(--schnee);stroke:var(--linie)}
+.rad .pl:hover circle,.rad .pl:focus-visible circle,.rad .pl.an circle{fill:var(--tanne);stroke:var(--tanne)}
+.rad .pl:focus-visible circle{stroke:var(--kerze);stroke-width:4}
+.rad .pl:hover path,.rad .pl:focus-visible path,.rad .pl.an path{fill:var(--mond)}
+.rad path{fill:var(--text)}
+.rad line{transition:opacity .25s}
+#info{min-height:11rem;margin-top:1.5rem}#info h3{margin-top:0}
+.legende{list-style:none;font-size:1rem;display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin-top:1rem}
+.legende li:before{content:"";display:inline-block;width:1.8rem;border-top:3px solid;vertical-align:.28em;margin-right:.6rem}
+.legende .weich:before{color:#2b7f8d}.legende .hart:before{color:var(--beere);border-top-style:dashed}.legende .eins:before{color:var(--kerze)}
+.zeit{background:var(--tanne);color:var(--frost);padding:clamp(1.25rem,4vw,2.25rem);margin:2.5rem 0;border-radius:4px}
+.zeit h3{margin-top:0;color:var(--mond)}
+.felder{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-top:1.25rem}
+.felder label{display:grid;gap:.3rem;font-size:1rem;flex:1 1 12rem}
+input[type=time],select,button{font:inherit;min-height:48px;padding:.4rem .8rem;border-radius:4px;border:1px solid #7fa3aa;background:var(--schnee);color:var(--text);width:100%;min-width:0}
+button{width:auto;background:var(--kerze);border-color:var(--kerze);color:#1d2a1c;font-weight:650;cursor:pointer;padding:.4rem 1.3rem}
+button:hover{background:#efbd5d}.leise{background:none;color:var(--frost);border-color:#7fa3aa;font-weight:400}.leise:hover{background:var(--tanne2)}
+#zeit-ergebnis{margin-top:1.1rem;font-weight:600;color:var(--mond)}#zeit-ergebnis:empty{display:none}
+summary{cursor:pointer}main summary{padding:.7rem 0;font-weight:600;color:var(--beere)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--linie);font-variant-numeric:tabular-nums}
+.klein{font-size:1rem;color:var(--leise);margin-top:1rem}
+
+.planet{display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:1.25rem;padding:2.5rem 0;border-top:1px solid var(--linie);margin-top:2.5rem}
+.planet+.planet{margin-top:0}
+.planet>*{grid-column:2}.planet>.sym{grid-column:1;grid-row:1;width:3rem;height:3rem;color:var(--tanne2)}
+.planet h3{margin:0;font-size:1.6rem}.unter{color:var(--leise);font-size:1rem}
+.planet .kurz{font-size:1.22rem;line-height:1.55;margin-top:1rem}
+.rat{color:var(--beere);font-style:italic;font-size:1.15rem}
+.aspekte{margin-top:2rem}.aspekte div{padding:1.1rem 0 1.1rem 1.25rem;border-left:4px solid;margin-bottom:.75rem}
+.aspekte .weich{border-color:#2b7f8d}.aspekte .hart{border-color:var(--beere);border-left-style:dashed}.aspekte .eins{border-color:var(--kerze)}
+dt{font-weight:650}dt span{font-weight:400;color:var(--leise);display:block;font-size:1rem}
+.elemente{margin:1.5rem 0 2rem}.elemente td:nth-child(2){width:35%}.elemente i{display:block;height:1.1rem;width:calc(var(--n)*25%);background:var(--c)}
+.wasser{--c:#2b7f8d}.feuer{--c:#a32a49}.erde{--c:#6f7a4b}.luft{--c:#e2a93f}
+.ac div{padding:1rem 0;border-top:1px solid var(--linie)}
+.haus{list-style:none;margin-top:1rem}.haus li{padding:1rem 0;border-top:1px solid var(--linie)}
+
+.nacht{background:var(--tanne);color:var(--frost);margin-top:clamp(4rem,9vw,7rem);padding:clamp(3rem,7vw,5rem) 0;box-shadow:0 0 0 100vmax var(--tanne);clip-path:inset(0 -100vmax)}
+.nacht h2,.nacht h3{color:var(--mond)}
+.weg{list-style:none;margin-top:2.5rem}
+.weg li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:1.4rem 0;border-top:1px solid #35646f}
+.weg h3{margin:0 0 .3rem}.wann{font-weight:650;color:var(--mond)}.wann span{display:block;font-weight:400;color:#b4cdd2;font-size:1rem}
+.weg .jetzt{background:var(--mond);color:var(--text);border-radius:4px;padding:1.6rem 1.25rem;margin:0 -1.25rem}
+.weg .jetzt+li{border-top:0}.jetzt h3,.jetzt .wann{color:var(--text)}.jetzt .wann span{color:var(--leise)}
+.monate{list-style:none;margin-top:2.5rem}.monate li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding:1.1rem 0;border-top:1px solid var(--linie)}.monate h3{margin:0}
+.fragen{list-style:none;margin-top:1.5rem}.fragen li{font-size:1.32rem;line-height:1.5;padding:1rem 0;border-top:1px solid var(--linie)}
+.schluss{font-family:Grenze,serif;font-size:clamp(1.9rem,1.4rem + 2vw,2.8rem);line-height:1.2;margin-top:3rem;color:var(--beere)}
+footer{margin:6rem 0 4rem;padding-top:2rem;border-top:1px solid var(--linie);font-size:1rem;color:var(--leise)}footer h2{font-size:1.9rem;color:var(--text)}
+
+@media(min-width:1040px){
+.blatt{display:grid;grid-template-columns:15rem minmax(0,46rem);gap:5rem}
+html{scroll-padding-top:1rem}
+nav{align-self:start;border:0;margin:clamp(4rem,9vw,7rem) 0 0;padding:1.5rem 0;background:none}
+nav summary{display:none}nav a{font-size:1rem;padding:.4rem 0}nav ol{max-height:none}
+/* Nachtkapitel bleibt in der Textspalte, damit die Kapitelliste lesbar bleibt */
+.nacht{box-shadow:none;clip-path:none;margin-inline:-2.5rem;padding-inline:2.5rem;border-radius:4px}
+}
+@media(max-width:760px){
+.held{grid-template:"titel" auto "mond" 1fr "regler" auto/minmax(0,1fr);row-gap:1.25rem;padding-block:2rem 1.25rem}
+h1{font-size:clamp(4.6rem,27vw,9rem)}.titel p{margin-top:1.2rem}
+#mond{width:min(100%,48svh)}
+.regler{max-width:none}
+.planet{grid-template-columns:2.4rem minmax(0,1fr);column-gap:.9rem}.planet>.sym{width:2.2rem;height:2.2rem}.planet>*:not(.sym):not(header){grid-column:1/-1}
+.weg li,.monate li{grid-template-columns:1fr;gap:.35rem}
+.elemente td:nth-child(2){width:28%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.held{min-height:0}nav,.regler,.zeit{display:none}}
